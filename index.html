@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio — Ishikawa Burger</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0d0d0d;
+    --black2: #141414;
+    --gold: #D4900A;
+    --gold-light: #F0B429;
+    --gold-dark: #A36D04;
+    --cream: #F2E8D0;
+    --cream-dim: #C8B88A;
+    --white: #FDFAF3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--black);
+    color: var(--cream);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .page { position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    border-bottom: 1px solid rgba(212,144,10,0.25);
+    position: relative;
+  }
+
+  .header-line {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin: 0 auto 1.2rem;
+  }
+
+  .tagline-top {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(212,144,10,0.15);
+  }
+
+  .brand span { color: var(--gold-light); }
+
+  .sub-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-top: 0.3rem;
+    text-transform: uppercase;
+  }
+
+  .since {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--cream-dim);
+    margin-top: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .gold-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 1.2rem auto 0;
+    color: var(--gold);
+    font-size: 18px;
+  }
+  .gold-ornament::before,
+  .gold-ornament::after {
+    content: '';
+    flex: 1;
+    max-width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .gold-ornament::after {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+
+  /* ── CATEGORY TABS ── */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 1.5rem 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(212,144,10,0.15);
+  }
+
+  .tab-btn {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border: 1px solid rgba(212,144,10,0.4);
+    background: transparent;
+    color: var(--cream-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+  }
+
+  .tab-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    padding: 2.5rem 1rem 0.5rem;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  /* ── GRID ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    padding: 2rem 1.5rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--black2);
+    border: 1px solid rgba(212,144,10,0.12);
+    padding: 1.6rem 1.5rem;
+    position: relative;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .card:hover {
+    border-color: rgba(212,144,10,0.5);
+    transform: translateY(-2px);
+    z-index: 2;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: 0.05s }
+  .card:nth-child(2) { animation-delay: 0.10s }
+  .card:nth-child(3) { animation-delay: 0.15s }
+  .card:nth-child(4) { animation-delay: 0.20s }
+  .card:nth-child(5) { animation-delay: 0.25s }
+  .card:nth-child(6) { animation-delay: 0.30s }
+
+  .card-badge {
+    position: absolute;
+    top: -1px; right: 18px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Oswald', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+  }
+
+  .card-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: var(--gold-dark);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    margin-bottom: 0.9rem;
+  }
+
+  .divider {
+    width: 32px; height: 2px;
+    background: var(--gold);
+    margin-bottom: 0.9rem;
+  }
+
+  .ingredients {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ingredients li {
+    font-family: 'Lato', sans-serif;
+    font-size: 12.5px;
+    font-weight: 300;
+    color: var(--cream-dim);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .ingredients li::before {
+    content: '·';
+    color: var(--gold);
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .ingredients li strong {
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem 1rem 3rem;
+    border-top: 1px solid rgba(212,144,10,0.2);
+  }
+
+  .footer-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .footer-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--cream-dim);
+    opacity: 0.7;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="header-line"></div>
+    <p class="tagline-top">Brazilian Flavor · Premium Ingredients</p>
+    <h1 class="brand">ISHI<span>KAWA</span></h1>
+    <p class="sub-brand">Burger Artesanal</p>
+    <p class="since">Desde 2019</p>
+    <div class="gold-ornament">&#9670;</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="filter('all', this)">Todos</button>
+    <button class="tab-btn" onclick="filter('smash', this)">Smash Burgers</button>
+    <button class="tab-btn" onclick="filter('classic', this)">Clássicos</button>
+  </nav>
+
+  <div class="section-header">
+    <p class="section-label">Nosso Cardápio</p>
+    <h2 class="section-title">Escolha o seu</h2>
+  </div>
+
+  <div class="menu-grid" id="grid">
+
+    <!-- SMASH -->
+    <div class="card" data-cat="smash">
+      <span class="card-number">01</span>
+      <h3 class="card-name">Smash Simples</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Barbecue</li>
+        <li>Carne <strong>100g</strong></li>
+        <li>Queijo Cheddar</li>
+        <li>Cebola Caramelizada</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="smash">
+      <span class="card-number">02</span>
+      <h3 class="card-name">Smash Salada</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Maionese do Chef</li>
+        <li>Carne <strong>100g</strong></li>
+        <li>Mussarela</li>
+        <li>Alface · Tomate</li>
+        <li>Cebola na Chapa</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="smash">
+      <span class="card-number">03</span>
+      <h3 class="card-name">Smash Bacon</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Barbecue</li>
+        <li>Carne <strong>100g</strong></li>
+        <li>Queijo Prato</li>
+        <li><strong>2x</strong> Bacon</li>
+        <li>Maionese do Chef · Picles</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="smash">
+      <div class="card-badge">⚡ Popular</div>
+      <span class="card-number">04</span>
+      <h3 class="card-name">Smash Duplo</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Barbecue</li>
+        <li><strong>2x</strong> Carne 100g</li>
+        <li><strong>2x</strong> Queijo Cheddar</li>
+        <li><strong>2x</strong> Bacon</li>
+        <li>Cebola Caramelizada</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="smash">
+      <span class="card-number">05</span>
+      <h3 class="card-name">Smash Triplo</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Maionese do Chef</li>
+        <li>Hamburguer <strong>180g</strong></li>
+        <li>Muçarela Empanada</li>
+        <li>Cheddar Creme</li>
+        <li>Bacon Picado</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="smash">
+      <div class="card-badge">🔥 Especial</div>
+      <span class="card-number">06</span>
+      <h3 class="card-name">Smash Especial</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Maionese do Chef</li>
+        <li>Carne <strong>100g</strong></li>
+        <li>Molho Especial</li>
+        <li>Alface em Tiras</li>
+        <li>Crispy de Bacon · Picles</li>
+      </ul>
+    </div>
+
+    <!-- CLÁSSICOS -->
+    <div class="card" data-cat="classic">
+      <span class="card-number">07</span>
+      <h3 class="card-name">Start</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Carne <strong>180g</strong></li>
+        <li>Queijo Prato</li>
+        <li>Maionese do Chef</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="classic">
+      <span class="card-number">08</span>
+      <h3 class="card-name">Universitário</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Maionese do Chef</li>
+        <li>Carne <strong>180g</strong></li>
+        <li>Queijo Prato</li>
+        <li>Cebola Chapeada</li>
+        <li>Tomate Chapeado</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="classic">
+      <span class="card-number">09</span>
+      <h3 class="card-name">Salad</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Molho do Chef</li>
+        <li>Carne <strong>180g</strong></li>
+        <li>Queijo Prato</li>
+        <li>Alface · Tomate · Cebola</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="classic">
+      <div class="card-badge">🔥 Destaque</div>
+      <span class="card-number">10</span>
+      <h3 class="card-name">Smokey King</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Barbecue</li>
+        <li>Carne <strong>180g</strong></li>
+        <li>Bacon Picado</li>
+        <li>Calabresa Picada</li>
+        <li>Cebola Chapeada</li>
+        <li><strong>2x</strong> Mussarela Chapeada</li>
+        <li>Maionese do Chef</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="classic">
+      <span class="card-number">11</span>
+      <h3 class="card-name">Mozza Boom</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Maionese do Chef</li>
+        <li>Hamburguer <strong>180g</strong></li>
+        <li>Muçarela Empanada</li>
+        <li>Cheddar Creme</li>
+        <li>Bacon Picado</li>
+      </ul>
+    </div>
+
+    <div class="card" data-cat="classic">
+      <div class="card-badge">⭐ Premium</div>
+      <span class="card-number">12</span>
+      <h3 class="card-name">Crispy Royale</h3>
+      <div class="divider"></div>
+      <ul class="ingredients">
+        <li>Pão Brioche</li>
+        <li>Maionese do Chef</li>
+        <li>Hamburguer <strong>180g</strong></li>
+        <li>Muçarela</li>
+        <li>Catupiry Empanado</li>
+        <li>Molho do Chef</li>
+        <li>Bacon Crispy</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <p class="footer-brand">Ishikawa Burger Artesanal</p>
+    <p class="footer-sub">Feito com ingredientes premium, desde 2019</p>
+  </footer>
+
+</div>
+
+<script>
+function filter(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+</script>
+</body>
+</html>
